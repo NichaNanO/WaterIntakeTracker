@@ -1,2 +1,19 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/fvrf47Gn)
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=19603673&assignment_repo_type=AssignmentRepo)
+## 🌟 Student Feedback: ชัญญาณัฏฐ์ สอดศรี
+
+### ✅ Positive Feedback
+
+เนื้อหาของรายวิชาครอบคลุมดีมาก หลังจากเรียนจบแล้วสามารถมองเห็น **ภาพรวมของโครงสร้าง** ได้ชัดเจนขึ้น  
+จากที่ตอนแรกไม่เข้าใจอะไรเลย ก็เริ่มเข้าใจขึ้นมาก  
+อีกหนึ่งสิ่งที่ประทับใจคือ **อาจารย์ให้คำแนะนำอย่างละเอียด**
+
+> 💬 *"บางครั้งอาจารย์ถึงขั้นจับมือทำให้เลยด้วยซ้ำ!"*
+
+---
+
+### 🛠️ Suggestions for Improvement
+
+> 💭 *"ในตอนแรกที่เรียนห้องโต๊ะเลคเชอร์ รู้สึกว่าไม่ได้อะไรเลย  
+ด้วยเนื้อหาที่ถ้าไม่ได้ลองทำจะไม่สามารถเข้าใจได้เลย  
+พอเป็นโต๊ะแบบนั้นการเข้าถึงอาจารย์ลำบาก เดินยาก คนเต็มบ่อย  
+ทำให้ไม่ค่อยเข้าใจเนื้อหาส่วนพาร์ทกลางภาคเท่าไหร่  
+พึ่งมาเข้าใจตอนทำ assignment หลัง ๆ"*
