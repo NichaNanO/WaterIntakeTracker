@@ -413,10 +413,9 @@ module "network" {
 🔗 *terraform-docker-nginx* (project example)
 
 
+---
 
 ## 💡 สิ่งที่ได้เรียนรู้ / ทักษะที่ได้รับ
-
----
 
 ### 🧠 Git
 > - เข้าใจพื้นฐานของระบบ **Version Control**  
@@ -424,7 +423,6 @@ module "network" {
 > - เข้าใจสถานะของไฟล์: *Modified, Staged, Committed*  
 > - ใช้งาน **branch** และ **merge branch** ได้อย่างถูกต้อง  
 
----
 
 ### 🐳 Docker
 > - สร้างและรัน container ด้วย Docker ได้  
@@ -432,32 +430,27 @@ module "network" {
 > - ใช้ **Docker Compose** จัดการหลาย container ได้ในโปรเจกต์เดียว  
 > - เข้าใจองค์ประกอบหลักของ Docker เช่น *Image*, *Container*, *Volume*, *Network*
 
----
 
 ### 🧩 Microservices Architecture
 > - เข้าใจแนวคิดการแยกระบบเป็นบริการย่อย (**Microservice**) ที่แยกกัน deploy และพัฒนาได้  
 > - เข้าใจลักษณะของ Microservices เช่น ใช้ฐานข้อมูลแยกกัน, เลือกเทคโนโลยีตามความเหมาะสม  
 
----
 
 ### 📊 Monitoring (Prometheus & Grafana)
 > - ใช้ **Prometheus** รวบรวม metrics และ **Grafana** แสดงผลได้  
 > - เข้าใจองค์ประกอบสำคัญ เช่น *Exporter*, *Time Series DB*, *PromQL*, *Alertmanager*  
 > - สร้าง **Dashboard** เพื่อมอนิเตอร์ระบบได้อย่างมีประสิทธิภาพ  
 
----
 
 ### ⚓ Docker Swarm
 > - เข้าใจแนวคิดของ **Docker Swarm** และการจัดการ container แบบ **cluster**  
 
----
 
 ### 🔁 Jenkins (CI/CD)
 > - เข้าใจแนวคิดของ **CI/CD** และประโยชน์ของ **Automation**  
 > - เขียน Pipeline ด้วย **Jenkinsfile** ได้  
 > - ใช้งานร่วมกับเครื่องมืออื่น เช่น **GitHub**, **Docker**
 
----
 
 ### 🌍 Terraform (Infrastructure as Code)
 > - ใช้คำสั่ง `terraform init`, `plan`, `apply`, `destroy` ได้อย่างถูกต้อง  
