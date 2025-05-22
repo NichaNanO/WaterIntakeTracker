@@ -6,7 +6,7 @@
 > สมาชิก
 1 B6508852 ชัญญาณัฏฐ์ สอดศรี
 2 B6511005 เนตรนภา สารวัน
-3
+3 B6534554 ณิชา นันกระโทก
 
 ---
 
@@ -211,31 +211,27 @@ Jenkins – เครื่องมือสำหรับ CI/CD
 **Jenkins** เป็นเครื่องมือแบบ *Open Source* สำหรับการทำ **Automation** ซึ่งนิยมใช้ในกระบวนการ **CI/CD (Continuous Integration / Continuous Delivery หรือ Deployment)**
 
 ช่วยให้สามารถ:
-- ✅ อัตโนมัติการ **build**, **test**, และ **deploy** ซอฟต์แวร์
-- ✅ ตรวจสอบ **คุณภาพของโค้ด** ได้รวดเร็วและต่อเนื่อง
-- ✅ สนับสนุนการทำงานแบบ **Agile** และ **DevOps**
-
----
+- อัตโนมัติการ **build**, **test**, และ **deploy** ซอฟต์แวร์
+- ตรวจสอบ **คุณภาพของโค้ด** ได้รวดเร็วและต่อเนื่อง
+- สนับสนุนการทำงานแบบ **Agile** และ **DevOps**
 
 ## 🛠️ CI/CD คืออะไร?
 
-### ✅ Continuous Integration (CI)
+### Continuous Integration (CI)
 - รวมโค้ดจากนักพัฒนาหลายคนเข้า repository หลัก **บ่อย ๆ**
 - Jenkins ตรวจจับการ push และ **build/test โดยอัตโนมัติ**
 - ตรวจจับ **bug ได้ตั้งแต่ต้นทาง**
 
-### ✅ Continuous Delivery / Deployment (CD)
+### Continuous Delivery / Deployment (CD)
 - ขั้นตอนหลังจาก CI
 - นำโค้ดที่ผ่าน test แล้ว **deploy อัตโนมัติ** ไปยัง environment ต่าง ๆ (เช่น Staging, Production)
 
 ### ✅ ข้อดีของ CI/CD
-- 🚀 ลดเวลาในการส่งมอบระบบ
-- 🤖 ลดความเสี่ยงจาก **human error**
-- ✅ งานมีคุณภาพสม่ำเสมอ และ **ตรวจสอบได้**
-- 🤝 สนับสนุน **DevOps Culture** และ **Agile Methodology**
-
----
-
+- ลดเวลาในการส่งมอบระบบ
+- ลดความเสี่ยงจาก **human error**
+- งานมีคุณภาพสม่ำเสมอ และ **ตรวจสอบได้**
+- สนับสนุน **DevOps Culture** และ **Agile Methodology**
+- 
 ## 🔧 เครื่องมือที่ใช้ร่วมกับ Jenkins
 
 | เครื่องมือ        | หน้าที่                                                                 |
@@ -246,7 +242,6 @@ Jenkins – เครื่องมือสำหรับ CI/CD
 | **Ngrok / DevTunnel** | เปิด Jenkins ให้เข้าจากภายนอกได้ผ่าน Localhost                    |
 | **Terraform / Ansible** | จัดการ infrastructure หลัง deploy                                |
 
----
 
 ## 🔄 ขั้นตอนการทำงานของ Jenkins (CI/CD Flow)
 
@@ -274,23 +269,20 @@ F --> G[Deploy ไปยัง Server หรือ Cloud]
 | **Master**     | ตัวควบคุมกลางของ Jenkins                                                  |
 | **Plugins**    | เสริมความสามารถ เช่น Git, Docker, Slack, Email Notification             |
 
----
 
 ## 🧱 ประเภทของ Jenkins Pipelines
 
 Jenkins Pipeline คือชุดของขั้นตอนการทำงานอัตโนมัติที่เชื่อมโยงกัน ตั้งแต่ **การ build, test, deploy** โดยสามารถกำหนดขั้นตอนเหล่านี้ได้ในรูปแบบ **code** ผ่านไฟล์ `Jenkinsfile` ซึ่งมี 2 รูปแบบหลัก ๆ:
 
 ### 1. **Declarative Pipeline**
-- ✅ Syntax อ่านง่าย
-- ✅ เหมาะสำหรับงานทั่วไป
-- ✅ โครงสร้างชัดเจน ใช้ block-based syntax
+- Syntax อ่านง่าย
+- เหมาะสำหรับงานทั่วไป
+- โครงสร้างชัดเจน ใช้ block-based syntax
 
 ### 2. **Scripted Pipeline**
-- 🧠 เขียนด้วยภาษา **Groovy**
-- ⚙️ เหมาะกับงานซับซ้อน มีเงื่อนไขหรือ logic ยืดหยุ่นสูง
-- 🔧 มีลักษณะคล้ายการเขียนโปรแกรมเต็มรูปแบบ
-
----
+- เขียนด้วยภาษา **Groovy**
+- เหมาะกับงานซับซ้อน มีเงื่อนไขหรือ logic ยืดหยุ่นสูง
+- มีลักษณะคล้ายการเขียนโปรแกรมเต็มรูปแบบ
 
 ### 📄 ตัวอย่าง Declarative Pipeline
 
@@ -319,7 +311,6 @@ pipeline {
 
 > 🔍 ไฟล์นี้สามารถนำไปใส่ในโปรเจกต์ Git ที่ Jenkins เชื่อมต่ออยู่ เพื่อให้ Jenkins รัน pipeline โดยอัตโนมัติ
 
----
 
 ## ⚙️ การติดตั้ง Jenkins
 
@@ -338,7 +329,7 @@ pipeline {
 
 ## 🌍 Terraform
 
-### 🧱 Terraform – Infrastructure as Code (IaC)
+### Terraform – Infrastructure as Code (IaC)
 
 ### 🔎 Terraform คืออะไร?
 Terraform คือเครื่องมือจัดการโครงสร้างพื้นฐาน (Infrastructure) แบบ **เขียนเป็นโค้ด (IaC)** ซึ่งช่วยให้สามารถ:
@@ -347,25 +338,22 @@ Terraform คือเครื่องมือจัดการโครง�
 - ♻️ สร้างโครงสร้างพื้นฐานซ้ำได้ทุกครั้ง
 - ❌ ลดความผิดพลาดจากการตั้งค่าด้วยมือ (manual setup)
 
----
 
 ### 💡 จุดเด่นของ Terraform
 
-- 📘 **Declarative Syntax**: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
-- ☁️ สนับสนุน **Multi-cloud** เช่น AWS, GCP, Azure, Docker
-- 💾 ทำงานแบบ stateless โดยใช้ **state file** จดจำสถานะล่าสุด
-- 🔁 ทำงานร่วมกับระบบ **CI/CD เช่น Jenkins** ได้ดี
+- **Declarative Syntax**: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
+- สนับสนุน **Multi-cloud** เช่น AWS, GCP, Azure, Docker
+- ทำงานแบบ stateless โดยใช้ **state file** จดจำสถานะล่าสุด
+- ทำงานร่วมกับระบบ **CI/CD เช่น Jenkins** ได้ดี
 
----
 
 ### ✅ ข้อดีของการใช้ Terraform
 
-- 📚 บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
-- 🔍 ง่ายต่อการ review / audit
-- 🧩 สนับสนุน **Modules** ใช้โค้ดซ้ำในหลายโปรเจกต์
-- 🧪 กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
+- บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
+- ง่ายต่อการ review / audit
+- สนับสนุน **Modules** ใช้โค้ดซ้ำในหลายโปรเจกต์
+- กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
 
----
 
 ### 🔁 Workflow ของ Terraform
 
@@ -377,7 +365,6 @@ Terraform คือเครื่องมือจัดการโครง�
 | **Apply** | สร้าง/อัปเดต resource บน cloud |
 | **Destroy** | ลบ resource ทั้งหมด |
 
----
 
 ### 📄 Syntax พื้นฐานของ Terraform (HCL)
 
@@ -406,7 +393,7 @@ module "network" {
 }
 ```
 
----
+
 
 ### 🛠️ ตัวอย่างการใช้งาน
 ใช้ Terraform สร้าง container nginx ด้วย Docker  
