@@ -412,40 +412,43 @@ module "network" {
 ใช้ Terraform สร้าง container nginx ด้วย Docker  
 🔗 *terraform-docker-nginx* (project example)
 
+
 ## สิ่งที่ได้เรียนรู้ / ทักษะที่ได้รับ
 
-🧠 Git
-- เข้าใจพื้นฐานของระบบ Version Control 
-- ใช้งานคำสั่งพื้นฐานของ Git ได้ เช่น git init, git add, git commit, git push/pull
-- เข้าใจสถานะของไฟล์: Modified, Staged, Committed
-- ใช้งาน branch และ merge branch ได้อย่างถูกต้อง
+> "Git  
+เข้าใจพื้นฐานของระบบ Version Control  
+ใช้งานคำสั่งพื้นฐานของ Git ได้ เช่น git init, git add, git commit, git push/pull  
+เข้าใจสถานะของไฟล์: Modified, Staged, Committed  
+ใช้งาน branch และ merge branch ได้อย่างถูกต้อง"
 
-🐳 Docker
-- สร้างและรัน container ด้วย Docker ได้
-- เขียน Dockerfile และสร้าง image เองได้
-- ใช้ Docker Compose จัดการหลาย container ได้ในโปรเจกต์เดียว
-- เข้าใจองค์ประกอบหลักของ Docker เช่น Image, Container, Volume, Network
+> "Docker  
+สร้างและรัน container ด้วย Docker ได้  
+เขียน Dockerfile และสร้าง image เองได้  
+ใช้ Docker Compose จัดการหลาย container ได้ในโปรเจกต์เดียว  
+เข้าใจองค์ประกอบหลักของ Docker เช่น Image, Container, Volume, Network"
 
-🧩 Microservices Architecture
-- เข้าใจแนวคิดการแยกระบบเป็นบริการย่อย (service) ที่แยกกัน deploy และพัฒนาได้
-- เข้าใจลักษณะของ Microservices เช่น ใช้ฐานข้อมูลแยกกัน, เลือกเทคโนโลยีตามเหมาะสม
+> "Microservices Architecture  
+เข้าใจแนวคิดการแยกระบบเป็นบริการย่อย (service) ที่แยกกัน deploy และพัฒนาได้  
+เข้าใจลักษณะของ Microservices เช่น ใช้ฐานข้อมูลแยกกัน, เลือกเทคโนโลยีตามเหมาะสม"
 
-📊 Monitoring ด้วย Prometheus & Grafana
-- ใช้ Prometheus รวบรวม metrics และ Grafana แสดงผลได้
-- เข้าใจส่วนประกอบ: Exporter, Time Series DB, PromQL, Alertmanager
-- สามารถสร้าง dashboard เพื่อมอนิเตอร์ระบบได้
+> "Monitoring ด้วย Prometheus & Grafana  
+ใช้ Prometheus รวบรวม metrics และ Grafana แสดงผลได้  
+เข้าใจส่วนประกอบ: Exporter, Time Series DB, PromQL, Alertmanager  
+สามารถสร้าง dashboard เพื่อมอนิเตอร์ระบบได้"
 
-⚓ Docker Swarm
-- เข้าใจคอนเซปของ Docker Swarm และการจัดการ container แบบ cluster
+> "Docker Swarm  
+เข้าใจคอนเซปของ Docker Swarm และการจัดการ container แบบ cluster"
 
-🔁 Jenkins (CI/CD)
-- เข้าใจแนวคิด CI/CD และประโยชน์ของการทำ Automation
-- สร้าง Pipeline ด้วย Jenkinsfile ได้
-- รู้จักเครื่องมือที่ทำงานร่วมกับ Jenkins เช่น GitHub, Docker
+> "Jenkins (CI/CD)  
+เข้าใจแนวคิด CI/CD และประโยชน์ของการทำ Automation  
+สร้าง Pipeline ด้วย Jenkinsfile ได้  
+รู้จักเครื่องมือที่ทำงานร่วมกับ Jenkins เช่น GitHub, Docker"
 
-🌍 Terraform (Infrastructure as Code)
-- ใช้คำสั่ง terraform init, plan, apply, destroy ได้อย่างถูกต้อง
-- สามารถ integrate Terraform เข้ากับ Jenkins หรือ pipeline อื่น ๆ ได้
+> "Terraform (Infrastructure as Code)  
+ใช้คำสั่ง terraform init, plan, apply, destroy ได้อย่างถูกต้อง  
+สามารถ integrate Terraform เข้ากับ Jenkins หรือ pipeline อื่น ๆ ได้"
+
+---
 
 ## 🌟 Student Feedback: 
 
