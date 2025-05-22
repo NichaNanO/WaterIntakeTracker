@@ -171,6 +171,26 @@ Microservices คือการออกแบบระบบโดยแยก
 
 ---
 
+## 📊 Monitoring (ติดตามและแสดงผล)
+
+> วางเนื้อหาเกี่ยวกับ Prometheus, Grafana, การทำ Visualization, Logging
+
+---
+
+## ⚓ Docker Swarm (จัดการคลัสเตอร์คอนเทนเนอร์)
+
+> วางเนื้อหาเกี่ยวกับการ deploy container แบบ cluster ด้วย Docker Swarm
+
+---
+
+## 🔁 Jenkins (ระบบ CI/CD)
+
+> วางเนื้อหาเกี่ยวกับ Jenkins pipeline, build automation, integration กับ Git
+
+---
+
+## 🌍 Terraform (Infrastructure as Code)
+
 
 ## 🌟 Student Feedback: 
 
