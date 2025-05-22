@@ -337,46 +337,51 @@ pipeline {
 ---
 
 ## 🌍 Terraform
-🧱 Terraform – Infrastructure as Code (IaC)
-🔎 Terraform คืออะไร?
-Terraform คือเครื่องมือจัดการโครงสร้างพื้นฐาน (Infrastructure) แบบ เขียนเป็นโค้ด (IaC) ซึ่งช่วยให้เราสามารถ:
 
-สร้าง/จัดการ/ลบทรัพยากรบน Cloud ด้วยโค้ดที่ version control ได้
+### 🧱 Terraform – Infrastructure as Code (IaC)
 
-สร้างโครงสร้างพื้นฐานซ้ำได้ทุกครั้ง
+### 🔎 Terraform คืออะไร?
+Terraform คือเครื่องมือจัดการโครงสร้างพื้นฐาน (Infrastructure) แบบ **เขียนเป็นโค้ด (IaC)** ซึ่งช่วยให้สามารถ:
 
-ลดความผิดพลาดจาก manual setup
+- 🛠️ สร้าง/จัดการ/ลบทรัพยากรบน Cloud ด้วยโค้ดที่สามารถใช้กับ Version Control ได้
+- ♻️ สร้างโครงสร้างพื้นฐานซ้ำได้ทุกครั้ง
+- ❌ ลดความผิดพลาดจากการตั้งค่าด้วยมือ (manual setup)
 
-💡 จุดเด่นของ Terraform
-Declarative Syntax: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
+---
 
-สนับสนุน Multi-cloud เช่น AWS, GCP, Azure, Docker
+### 💡 จุดเด่นของ Terraform
 
-ทำงานได้แบบ stateless โดยใช้ state file ในการเก็บสถานะล่าสุด
+- 📘 **Declarative Syntax**: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
+- ☁️ สนับสนุน **Multi-cloud** เช่น AWS, GCP, Azure, Docker
+- 💾 ทำงานแบบ stateless โดยใช้ **state file** จดจำสถานะล่าสุด
+- 🔁 ทำงานร่วมกับระบบ **CI/CD เช่น Jenkins** ได้ดี
 
-ใช้งานร่วมกับระบบ CI/CD เช่น Jenkins ได้ดี
+---
 
-✅ ข้อดีของการใช้ Terraform
-บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
+### ✅ ข้อดีของการใช้ Terraform
 
-ง่ายต่อการ review / audit
+- 📚 บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
+- 🔍 ง่ายต่อการ review / audit
+- 🧩 สนับสนุน **Modules** ใช้โค้ดซ้ำในหลายโปรเจกต์
+- 🧪 กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
 
-สนับสนุน โมดูล (module) ทำให้สามารถใช้โค้ดซ้ำในหลายโปรเจกต์
+---
 
-กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
+### 🔁 Workflow ของ Terraform
 
-🔁 Workflow ของ Terraform
-ขั้นตอน	คำอธิบาย
-Write	เขียนไฟล์ .tf เพื่อกำหนด resource ที่ต้องการ เช่น instance, network
-Init	โหลด plugin/provider เช่น AWS
-Plan	แสดงสิ่งที่จะเกิดขึ้นหาก apply
-Apply	สร้าง/อัปเดต resource บน cloud
-Destroy	ลบ resource ทั้งหมด
+| ขั้นตอน | คำอธิบาย |
+|---------|-----------|
+| **Write** | เขียนไฟล์ `.tf` เพื่อกำหนด resource ที่ต้องการ เช่น instance, network |
+| **Init**  | โหลด plugin/provider เช่น AWS |
+| **Plan**  | แสดงสิ่งที่จะเกิดขึ้นหาก `apply` |
+| **Apply** | สร้าง/อัปเดต resource บน cloud |
+| **Destroy** | ลบ resource ทั้งหมด |
 
-📄 Syntax พื้นฐานของ Terraform (HCL)
-hcl
-Copy
-Edit
+---
+
+### 📄 Syntax พื้นฐานของ Terraform (HCL)
+
+```hcl
 provider "aws" {
   region = "us-west-2"
 }
@@ -385,22 +390,27 @@ resource "aws_instance" "web" {
   ami           = "ami-123456"
   instance_type = "t2.micro"
 }
-📦 โมดูล (Modules)
-Terraform สนับสนุนการแยกโค้ดออกเป็น module เพื่อ reuse ได้
+```
 
-ตัวอย่าง module เช่น network, database, compute
+---
 
-hcl
-Copy
-Edit
+### 📦 โมดูล (Modules)
+
+Terraform สนับสนุนการแยกโค้ดออกเป็น **module** เพื่อ reuse ได้  
+ตัวอย่าง module เช่น `network`, `database`, `compute`
+
+```hcl
 module "network" {
   source = "./modules/network"
   vpc_id = "vpc-123456"
 }
-🛠️ ตัวอย่างการใช้งาน
-ใช้ Terraform สร้าง container nginx ด้วย Docker
-🔗 terraform-docker-nginx
+```
 
+---
+
+### 🛠️ ตัวอย่างการใช้งาน
+ใช้ Terraform สร้าง container nginx ด้วย Docker  
+🔗 *terraform-docker-nginx* (project example)
 
 ## 🌟 Student Feedback: 
 
