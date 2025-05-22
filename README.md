@@ -207,84 +207,88 @@ Microservices คือการออกแบบระบบโดยแยก
 
 ## 🔁 Jenkins
 Jenkins – เครื่องมือสำหรับ CI/CD
-🔎 Jenkins คืออะไร?
-Jenkins เป็น เครื่องมือสำหรับการทำ Automation แบบโอเพ่นซอร์ส ซึ่งนิยมใช้สำหรับ CI/CD (Continuous Integration / Continuous Delivery หรือ Deployment) โดยช่วยให้เราสามารถ:
+## 🔎 Jenkins คืออะไร?
+**Jenkins** เป็นเครื่องมือแบบ *Open Source* สำหรับการทำ **Automation** ซึ่งนิยมใช้ในกระบวนการ **CI/CD (Continuous Integration / Continuous Delivery หรือ Deployment)**
 
--อัตโนมัติ การ build, test และ deploy ซอฟต์แวร์
+ช่วยให้สามารถ:
+- ✅ อัตโนมัติการ **build**, **test**, และ **deploy** ซอฟต์แวร์
+- ✅ ตรวจสอบ **คุณภาพของโค้ด** ได้รวดเร็วและต่อเนื่อง
+- ✅ สนับสนุนการทำงานแบบ **Agile** และ **DevOps**
 
--ตรวจสอบคุณภาพของโค้ด ได้รวดเร็วและต่อเนื่อง
+---
 
--สนับสนุนการทำงานแบบ Agile และ DevOps
+## 🛠️ CI/CD คืออะไร?
 
-🛠️ CI/CD คืออะไร?
-✅ Continuous Integration (CI)
-คือกระบวนการรวมโค้ดจากนักพัฒนาหลายคนเข้า repository หลักบ่อย ๆ
+### ✅ Continuous Integration (CI)
+- รวมโค้ดจากนักพัฒนาหลายคนเข้า repository หลัก **บ่อย ๆ**
+- Jenkins ตรวจจับการ push และ **build/test โดยอัตโนมัติ**
+- ตรวจจับ **bug ได้ตั้งแต่ต้นทาง**
 
-Jenkins จะตรวจจับการเปลี่ยนแปลง (push) และทำการ build/test โดยอัตโนมัติ
+### ✅ Continuous Delivery / Deployment (CD)
+- ขั้นตอนหลังจาก CI
+- นำโค้ดที่ผ่าน test แล้ว **deploy อัตโนมัติ** ไปยัง environment ต่าง ๆ (เช่น Staging, Production)
 
-ตรวจจับ bug ได้ตั้งแต่ต้นทาง
+### ✅ ข้อดีของ CI/CD
+- 🚀 ลดเวลาในการส่งมอบระบบ
+- 🤖 ลดความเสี่ยงจาก **human error**
+- ✅ งานมีคุณภาพสม่ำเสมอ และ **ตรวจสอบได้**
+- 🤝 สนับสนุน **DevOps Culture** และ **Agile Methodology**
 
-✅ Continuous Delivery / Deployment (CD)
-เป็นขั้นตอนต่อจาก CI ที่จะนำโค้ดที่ผ่านการทดสอบแล้ว deploy ไปยัง environment ต่าง ๆ เช่น Staging หรือ Production โดยอัตโนมัติ
+---
 
-ข้อดีของ CI/CD:
+## 🔧 เครื่องมือที่ใช้ร่วมกับ Jenkins
 
--ลดเวลาในการส่งมอบระบบ
+| เครื่องมือ        | หน้าที่                                                                 |
+|------------------|-----------------------------------------------------------------------|
+| **Jenkins**       | ควบคุม pipeline, orchestrate jobs                                   |
+| **GitHub/GitLab** | เก็บซอร์สโค้ด และแจ้ง Jenkins ด้วย webhook                        |
+| **Docker**        | สร้าง environment แยกต่างหากสำหรับ build/test                      |
+| **Ngrok / DevTunnel** | เปิด Jenkins ให้เข้าจากภายนอกได้ผ่าน Localhost                    |
+| **Terraform / Ansible** | จัดการ infrastructure หลัง deploy                                |
 
--ลดความเสี่ยงจาก human error
+---
 
--มีคุณภาพงานที่สม่ำเสมอและตรวจสอบได้
+## 🔄 ขั้นตอนการทำงานของ Jenkins (CI/CD Flow)
 
--สนับสนุน DevOps Culture และ Agile Methodology
+```mermaid
+graph LR
+A[นักพัฒนา Push โค้ด] --> B[GitHub ส่ง Webhook ไป Jenkins]
+B --> C[Jenkins เริ่ม Pipeline อัตโนมัติ]
+C --> D[Clone Repo]
+D --> E[Run Tests]
+E --> F[Build Artifact (.jar, Docker image)]
+F --> G[Deploy ไปยัง Server หรือ Cloud]
+```
 
-🔧 เครื่องมือที่ใช้ร่วมกับ Jenkins
-Jenkins: ทำหน้าที่ orchestrate pipeline
+> Jenkins อาจใช้ Docker หรือ VM agent เพื่อรัน jobs
 
-GitHub/GitLab/Bitbucket: ใช้จัดเก็บซอร์สโค้ด และ webhook สำหรับแจ้ง Jenkins
+---
 
-Docker: สร้างสภาพแวดล้อมแบบ isolated สำหรับ build/test
+## 🧠 แนวคิดหลักของ Jenkins
 
-Ngrok / DevTunnel: ใช้เปิด Jenkins จากเครื่อง local ให้สามารถเชื่อมต่อได้จากภายนอก
+| แนวคิดหลัก     | ความหมาย                                                                 |
+|----------------|--------------------------------------------------------------------------|
+| **Jobs**       | งานที่ Jenkins ทำ เช่น build/test/deploy                                 |
+| **Pipelines**  | กลุ่มของขั้นตอนที่ทำงานต่อเนื่อง (เขียนด้วย `Jenkinsfile`)             |
+| **Agents/Nodes**| เครื่องที่ Jenkins ใช้รัน jobs (local, VM, container)                   |
+| **Master**     | ตัวควบคุมกลางของ Jenkins                                                  |
+| **Plugins**    | เสริมความสามารถ เช่น Git, Docker, Slack, Email Notification             |
 
-Terraform, Ansible: ใช้จัดการ infrastructure หลังจาก deploy สำเร็จ
+---
 
-🔄 ขั้นตอนการทำงานของ Jenkins (CI/CD Flow)
-นักพัฒนา push โค้ดไปที่ GitHub ->
+## 🧱 ประเภทของ Jenkins Pipelines
 
-GitHub ส่ง Webhook ไปที่ Jenkins ->
+### 1. **Declarative Pipeline**
+- Syntax อ่านง่าย
+- เหมาะสำหรับงานทั่วไป
 
-Jenkins เริ่ม Job/Pipeline โดยอัตโนมัติ ->
+### 2. **Scripted Pipeline**
+- เขียนด้วย **Groovy**
+- เหมาะกับงานซับซ้อน ยืดหยุ่นสูง
 
-Pipeline ประกอบด้วยขั้นตอน เช่น:
+### 📄 ตัวอย่าง Declarative Pipeline
 
-Clone repo
-
-Run tests
-
-Build artifact (เช่น .jar, Docker image)
-
-Deploy ไปยัง server หรือ cloud
-
-Jenkins อาจใช้ Docker หรือ VM agent เพื่อรัน jobs
-
-🧠 แนวคิดหลักของ Jenkins
-แนวคิดหลัก	ความหมาย
-Jobs	งานที่ Jenkins ทำ เช่น build/test/deploy
-Pipelines	กลุ่มของขั้นตอนที่ทำงานต่อเนื่อง (สามารถใช้ Jenkinsfile เขียนด้วย Groovy)
-Agents/Nodes	เครื่องที่ Jenkins ใช้รัน jobs (อาจเป็นเครื่อง local, VM, container)
-Master	ตัวควบคุมกลางของ Jenkins
-Plugins	เสริมความสามารถ เช่น Git, Docker, Slack, Email Notification
-
-🧱 ประเภทของ Jenkins Pipelines
-Declarative Pipeline – ใช้งานง่าย ใช้ syntax กำหนดขั้นตอนใน Jenkinsfile
-
-Scripted Pipeline – เขียนด้วย Groovy แบบโปรแกรมเต็มรูปแบบ มีความยืดหยุ่นสูง
-
-ตัวอย่าง Declarative Pipeline:
-
-groovy
-Copy
-Edit
+\`\`\`groovy
 pipeline {
   agent any
   stages {
@@ -305,19 +309,18 @@ pipeline {
     }
   }
 }
-⚙️ การติดตั้ง Jenkins
-สร้าง Dockerfile และ docker-compose.yml สำหรับ Jenkins
+\`\`\`
 
-เปิด Jenkins ผ่าน http://localhost:8080
+---
 
-ใช้รหัสผ่านจาก container เพื่อ unlock Jenkins
+## ⚙️ การติดตั้ง Jenkins
 
-ติดตั้ง plugin ที่จำเป็น
-
-สร้าง user สำหรับ login
-
-ทดสอบ pipeline งานแรก
-
+1. สร้าง `Dockerfile` และ `docker-compose.yml` สำหรับ Jenkins
+2. เปิด Jenkins ผ่าน `http://localhost:8080`
+3. ใช้รหัสผ่านจาก container เพื่อ **unlock Jenkins**
+4. ติดตั้ง plugin ที่จำเป็น
+5. สร้าง user สำหรับ login
+6. ทดสอบ pipeline งานแรก ✅
 
 ---
 
