@@ -278,17 +278,23 @@ F --> G[Deploy ไปยัง Server หรือ Cloud]
 
 ## 🧱 ประเภทของ Jenkins Pipelines
 
+Jenkins Pipeline คือชุดของขั้นตอนการทำงานอัตโนมัติที่เชื่อมโยงกัน ตั้งแต่ **การ build, test, deploy** โดยสามารถกำหนดขั้นตอนเหล่านี้ได้ในรูปแบบ **code** ผ่านไฟล์ `Jenkinsfile` ซึ่งมี 2 รูปแบบหลัก ๆ:
+
 ### 1. **Declarative Pipeline**
-- Syntax อ่านง่าย
-- เหมาะสำหรับงานทั่วไป
+- ✅ Syntax อ่านง่าย
+- ✅ เหมาะสำหรับงานทั่วไป
+- ✅ โครงสร้างชัดเจน ใช้ block-based syntax
 
 ### 2. **Scripted Pipeline**
-- เขียนด้วย **Groovy**
-- เหมาะกับงานซับซ้อน ยืดหยุ่นสูง
+- 🧠 เขียนด้วยภาษา **Groovy**
+- ⚙️ เหมาะกับงานซับซ้อน มีเงื่อนไขหรือ logic ยืดหยุ่นสูง
+- 🔧 มีลักษณะคล้ายการเขียนโปรแกรมเต็มรูปแบบ
+
+---
 
 ### 📄 ตัวอย่าง Declarative Pipeline
 
-\`\`\`groovy
+```groovy
 pipeline {
   agent any
   stages {
@@ -309,18 +315,24 @@ pipeline {
     }
   }
 }
-\`\`\`
+```
+
+> 🔍 ไฟล์นี้สามารถนำไปใส่ในโปรเจกต์ Git ที่ Jenkins เชื่อมต่ออยู่ เพื่อให้ Jenkins รัน pipeline โดยอัตโนมัติ
 
 ---
 
 ## ⚙️ การติดตั้ง Jenkins
 
-1. สร้าง `Dockerfile` และ `docker-compose.yml` สำหรับ Jenkins
-2. เปิด Jenkins ผ่าน `http://localhost:8080`
-3. ใช้รหัสผ่านจาก container เพื่อ **unlock Jenkins**
-4. ติดตั้ง plugin ที่จำเป็น
-5. สร้าง user สำหรับ login
-6. ทดสอบ pipeline งานแรก ✅
+การติดตั้ง Jenkins ด้วย Docker เป็นวิธีที่สะดวกและรวดเร็ว โดยสามารถทำได้ตามขั้นตอนต่อไปนี้:
+
+### 🛠️ ขั้นตอนติดตั้ง
+
+1. 📦 สร้าง `Dockerfile` และ `docker-compose.yml` สำหรับ Jenkins  
+2. 🌐 เปิด Jenkins ผ่านเบราว์เซอร์ที่ `http://localhost:8080`  
+3. 🔐 ใช้รหัสผ่านจาก container เพื่อ **unlock Jenkins**  
+4. 🧩 ติดตั้ง plugin ที่จำเป็น (เช่น Git, Docker, Blue Ocean)  
+5. 👤 สร้าง user สำหรับ login  
+6. 🧪 ทดสอบ pipeline งานแรกเพื่อให้แน่ใจว่า Jenkins ทำงานได้สมบูรณ์ ✅
 
 ---
 
