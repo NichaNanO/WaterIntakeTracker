@@ -1,16 +1,16 @@
+
 # ☁️ Serverless and Cloud Architectures - ASSIGNMENTFINAL
 
 > รายวิชา: **ENG23 3074 - Serverless and Cloud Architectures**  
-> ผู้สอน: Dr. Nuntawut Kaoungku  
-> สมาชิก  
-1. B6508852 ชัญญาณัฏฐ์ สอดศรี  
-2. B6511005 เนตรนภา สารวัน  
-3. B6534554 ณิชา นันกระโทก
+> ผู้สอน: Dr. Nuntawut Kaoungku
+> สมาชิก
+1 B6508852 ชัญญาณัฏฐ์ สอดศรี
+2 B6511005 เนตรนภา สารวัน
+3
 
 ---
 
 ## 🧠 เนื้อหาทั้งหมดที่ได้รับในวิชานี้
-
 - [🔧 Git (ระบบควบคุมเวอร์ชัน)](#-git)
 - [🐳 Docker (คอนเทนเนอร์แอป)](#-docker)
 - [🧩 Microservices Architecture (แยกบริการย่อย)](#-microservices-architecture)
@@ -26,41 +26,36 @@
 > **"Git is like a time machine for your code."**
 
 ### 📌 Git คืออะไร?
-
-- ระบบ Distributed Version Control System (DVCS)
-- ทำงานแบบออฟไลน์ได้ ไม่มี single point of failure
+Git เป็นระบบ Distributed Version Control System (DVCS)  
+ช่วยติดตามการเปลี่ยนแปลงของโค้ด ทำงานแบบออฟไลน์ได้ ไม่มี single point of failure
 
 ### 🔑 แนวคิดสำคัญ
-
-- เก็บข้อมูลแบบ Snapshot
+- เก็บข้อมูลแบบ Snapshot (ไม่ใช่ diff)
 - ใช้ SHA-1 hash ระบุ commit
-- สถานะของไฟล์: Modified, Staged, Committed
+- แบ่งสถานะของไฟล์เป็น 3 อย่าง: Modified, Staged, Committed
 
 ### 🛠️ คำสั่งพื้นฐาน
-
-\`\`\`bash
-git init
-git add <filename>
-git commit -m "ข้อความ"
-git status
-git log
-\`\`\`
+```bash
+git init                   # เริ่มต้น Git repo
+git add <filename>         # เพิ่มไฟล์เข้า staging area
+git commit -m "ข้อความ"    # บันทึกการเปลี่ยนแปลง
+git status                 # ตรวจสอบสถานะ
+git log                    # ดูประวัติ commit
+```
 
 ### 🌐 การทำงานร่วมกับ Remote
-
-\`\`\`bash
-git clone <repo_url>
-git push origin main
-git pull origin main
-\`\`\`
+```bash
+git clone <repo_url>        # ดึง repo จาก GitHub/GitLab
+git push origin main        # ส่ง commit ไปยัง remote
+git pull origin main        # ดึง commit ล่าสุดจาก remote
+```
 
 ### 🌿 การทำงานกับ Branch
-
-\`\`\`bash
-git branch feature-1
-git checkout feature-1
-git merge feature-1
-\`\`\`
+```bash
+git branch feature-1         # สร้าง branch ใหม่
+git checkout feature-1       # ย้ายไป branch นั้น
+git merge feature-1          # รวม branch เข้ากับ main
+```
 
 ---
 
@@ -69,32 +64,34 @@ git merge feature-1
 > **"Build once, run anywhere."**
 
 ### 📌 Docker คืออะไร?
-
-- แพลตฟอร์มสำหรับการสร้างและรันแอปในรูปแบบ Container
-- เบา เร็ว เหมือนกันทุกที่
+Docker เป็นแพลตฟอร์มที่ช่วยให้นักพัฒนาสามารถสร้างและรันแอปในรูปแบบ **Container**  
+ซึ่งเป็นสภาพแวดล้อมเบา เร็ว และเหมือนกันทุกที่ที่มี Docker ติดตั้ง
 
 ### ⚙️ องค์ประกอบสำคัญ
-
-- Dockerfile, Image, Container, Docker Hub, Docker Compose
+- **Dockerfile**: คำสั่งสร้าง image
+- **Image**: ต้นแบบของ container
+- **Container**: แอปรันจริง
+- **Docker Hub**: ที่เก็บภาพ image แบบออนไลน์
+- **Docker Compose**: เครื่องมือสำหรับจัดการหลาย container
 
 ### 💡 ข้อดีของ Docker
-
-- เบากว่า VM, deploy เร็ว, scale ง่าย
+- รันได้เหมือนกันในทุกเครื่อง
+- เบากว่า VM
+- รวดเร็วในการ deploy
+- เพิ่ม/ลด scale ได้ง่าย
 
 ### 🧪 คำสั่งพื้นฐาน
+```bash
+docker build -t myapp .            # สร้าง image จาก Dockerfile
+docker run -d -p 8080:80 myapp     # รัน container และ map port
+docker ps                          # ดู container ที่กำลังรัน
+docker stop <container_id>         # หยุด container
+docker rm <container_id>           # ลบ container
+docker images                      # แสดง image ที่มีในเครื่อง
+```
 
-\`\`\`bash
-docker build -t myapp .
-docker run -d -p 8080:80 myapp
-docker ps
-docker stop <container_id>
-docker rm <container_id>
-docker images
-\`\`\`
-
-### 🔄 Docker Compose
-
-\`\`\`yaml
+### 🔄 Docker Compose (รันหลาย container)
+```yaml
 version: '3.8'
 services:
   web:
@@ -117,13 +114,14 @@ services:
 
 volumes:
   pgdata:
-\`\`\`
+```
 
-\`\`\`bash
-docker-compose up -d
-docker-compose down
-docker-compose logs api
-\`\`\`
+### 🚀 คำสั่ง Docker Compose
+```bash
+docker-compose up -d          # รัน container ตาม docker-compose.yml
+docker-compose down           # หยุดและลบ container ทั้งหมด
+docker-compose logs api       # ดู log ของ service ชื่อ api
+```
 
 ---
 
@@ -132,29 +130,26 @@ docker-compose logs api
 > **"Divide and conquer your software."**
 
 ### 📌 Microservices คืออะไร?
-
-- การแยกแอปเป็นบริการย่อย
-- พัฒนาและ deploy แยกกันได้
+Microservices คือการออกแบบระบบโดยแยกแอปเป็นหลาย **บริการย่อย (service)** ที่อิสระต่อกัน  
+แต่ละ service รับผิดชอบเพียงหนึ่งฟังก์ชันหลัก และสามารถพัฒนา ทดสอบ และ deploy แยกกันได้
 
 ### 🔑 คุณลักษณะสำคัญ
-
-- Independently Deployable
-- Decentralized Data
-- Technology Agnostic
-- Built Around Business Capabilities
+- **Independently Deployable**: deploy แยกกันได้
+- **Decentralized Data**: ฐานข้อมูลแยกกัน
+- **Technology Agnostic**: ใช้เทคโนโลยีต่างกันได้ในแต่ละ service
+- **Built Around Business Capabilities**: จัดโครงสร้างตามโดเมนของธุรกิจ
 
 ### ✅ ข้อดีของ Microservices
-
-- scale เฉพาะ service ได้
-- fault isolation ดี
+- สเกลง่าย (scale เฉพาะ service ที่ต้องการ)
+- เพิ่มความเร็วในการพัฒนา
+- ความเสียหายไม่ลาม (fault isolation)
 - เหมาะกับทีมหลายทีม
 
 ### 🔗 การสื่อสารระหว่าง service
-
-- REST, gRPC, RabbitMQ, Kafka
+- **Synchronous**: REST, gRPC
+- **Asynchronous**: Message Broker เช่น RabbitMQ, Kafka
 
 ### 🧰 เทคโนโลยีที่เกี่ยวข้อง
-
 | ประเภท | เครื่องมือ |
 |--------|-------------|
 | API Gateway | Kong, Nginx |
@@ -164,111 +159,209 @@ docker-compose logs api
 | Monitoring | Prometheus, Grafana |
 | Logging | ELK Stack, Loki |
 
+### 🎓 กรณีศึกษา: ระบบลงทะเบียนเรียน
+| Service | หน้าที่ |
+|---------|---------|
+| `Student Service` | จัดการข้อมูลนักเรียน |
+| `Course Service` | จัดการรายวิชา |
+| `Enrollment Service` | จัดการการลงทะเบียนเรียน |
+
+- แต่ละ service มีฐานข้อมูลของตัวเอง  
+- สื่อสารกันผ่าน RabbitMQ (asynchronous)
+
 ---
 
 ## 📊 Monitoring
 
-> **"Observe everything, alert only when necessary."**
+> Monitoring System: เกี่ยวข้องกับการติดตามและวิเคราะห์สถานะของระบบหรือ service ต่าง ๆ
+ - Prometheus Architecture: Prometheus คือระบบ monitoring ที่มีโครงสร้างหลักดังนี้
+	- Prometheus Server: ดึงข้อมูล metrics จาก target services
+	- Time Series Database: เก็บข้อมูลในรูปแบบ time-series
+	- Exporter: ตัวกลางที่แปลงข้อมูลจากระบบอื่นให้ Prometheus เข้าใจได้ (เช่น Node Exporter, RabbitMQ Exporter)
+	- Alertmanager: ส่งการแจ้งเตือนเมื่อมีสิ่งผิดปกติ
+	- PromQL: ภาษา query ของ Prometheus สำหรับดึงข้อมูลจากฐานข้อมูล
 
-### 📌 Prometheus
-
-- ดึง metrics → เก็บใน Time Series DB → Query ด้วย PromQL
-- ใช้ Exporter แปลงข้อมูล
-- ใช้ Alertmanager แจ้งเตือน
-
-### 📈 การแสดงผลด้วย Grafana
-
-- ดึงข้อมูลจาก Prometheus มาแสดงผล
-- สร้าง dashboard และ alert ได้
+ - Prometheus และ Grafana Monitoring
+	- Prometheus ใช้เก็บข้อมูล metrics
+	- Grafana ใช้แสดงผลเป็น dashboard ที่สวยงามและเข้าใจง่าย
+	- สามารถสร้าง alert และกราฟเพื่อวิเคราะห์แนวโน้มของระบบได้
 
 ---
 
 ## ⚓ Docker Swarm
 
-> **"Deploy without downtime."**
+> - Zero Downtime Deployment: แนวทางในการอัปเดตหรือปรับปรุงระบบโดยไม่กระทบการให้บริการ ซึ่งจำเป็นมากสำหรับระบบที่ต้องออนไลน์ตลอดเวลา เพราะการหยุดทำงาน (downtime) อาจทำให้สูญเสียรายได้ ความน่าเชื่อถือของลูกค้า และอาจละเมิดข้อตกลง SLA
 
-### 📌 Docker Swarm คืออะไร?
+ - Docker Swarm: เครื่องมือจัดการ container แบบคลัสเตอร์ของ Docker เอง ซึ่งสามารถรวมหลายเครื่องให้ทำงานร่วมกันเป็นระบบเดียว โดยรองรับการทำงานแบบ high availability และ scalable ใช้งานง่ายผ่าน Docker CLI และมีระบบ load balancing และ failover อัตโนมัติ
 
-- ระบบจัดการ container แบบ cluster
-- รองรับ high availability
+ - องค์ประกอบสำคัญของ Swarm
+    - Node คือเครื่องที่อยู่ใน swarm แบ่งเป็น 2 แบบ:
+	  - Manager Node ทำหน้าที่ควบคุมระบบ
+	  - Worker Node ทำหน้าที่รัน container
+    - Service คือการกำหนดให้ container ทำงาน
+    - Task คือ container แต่ละตัวใน swarm
 
-### 🔑 องค์ประกอบของ Swarm
-
-- Node: Manager / Worker
-- Service, Task, Overlay Network, TLS
+ - ระบบเครือข่ายใน Swarm: ใช้ overlay network เพื่อเชื่อมต่อ container ข้าม node และมีระบบ load balancing อัตโนมัติผ่าน ingress routing พร้อมการเข้ารหัส TLS เพื่อความปลอดภัย
 
 ---
 
 ## 🔁 Jenkins
+Jenkins – เครื่องมือสำหรับ CI/CD
+🔎 Jenkins คืออะไร?
+Jenkins เป็น เครื่องมือสำหรับการทำ Automation แบบโอเพ่นซอร์ส ซึ่งนิยมใช้สำหรับ CI/CD (Continuous Integration / Continuous Delivery หรือ Deployment) โดยช่วยให้เราสามารถ:
 
-> **"Automate your build, test, and deployment."**
+-อัตโนมัติ การ build, test และ deploy ซอฟต์แวร์
 
-### 📌 Jenkins คืออะไร?
+-ตรวจสอบคุณภาพของโค้ด ได้รวดเร็วและต่อเนื่อง
 
-- เครื่องมือ CI/CD ยอดนิยม
-- ทำงานอัตโนมัติตั้งแต่ build จนถึง deploy
+-สนับสนุนการทำงานแบบ Agile และ DevOps
 
-### 🔄 Jenkins Flow
+🛠️ CI/CD คืออะไร?
+✅ Continuous Integration (CI)
+คือกระบวนการรวมโค้ดจากนักพัฒนาหลายคนเข้า repository หลักบ่อย ๆ
 
-1. Developer push code
-2. Webhook → Jenkins
-3. Jenkins run job (Clone → Test → Build → Deploy)
+Jenkins จะตรวจจับการเปลี่ยนแปลง (push) และทำการ build/test โดยอัตโนมัติ
 
-### ⚙️ องค์ประกอบสำคัญ
+ตรวจจับ bug ได้ตั้งแต่ต้นทาง
 
-- Jobs, Pipelines, Agents, Plugins
+✅ Continuous Delivery / Deployment (CD)
+เป็นขั้นตอนต่อจาก CI ที่จะนำโค้ดที่ผ่านการทดสอบแล้ว deploy ไปยัง environment ต่าง ๆ เช่น Staging หรือ Production โดยอัตโนมัติ
 
-### 🧱 ประเภทของ Pipeline
+ข้อดีของ CI/CD:
 
-- Declarative: Syntax ชัดเจน
-- Scripted: เขียนด้วย Groovy
+-ลดเวลาในการส่งมอบระบบ
 
-\`\`\`groovy
+-ลดความเสี่ยงจาก human error
+
+-มีคุณภาพงานที่สม่ำเสมอและตรวจสอบได้
+
+-สนับสนุน DevOps Culture และ Agile Methodology
+
+🔧 เครื่องมือที่ใช้ร่วมกับ Jenkins
+Jenkins: ทำหน้าที่ orchestrate pipeline
+
+GitHub/GitLab/Bitbucket: ใช้จัดเก็บซอร์สโค้ด และ webhook สำหรับแจ้ง Jenkins
+
+Docker: สร้างสภาพแวดล้อมแบบ isolated สำหรับ build/test
+
+Ngrok / DevTunnel: ใช้เปิด Jenkins จากเครื่อง local ให้สามารถเชื่อมต่อได้จากภายนอก
+
+Terraform, Ansible: ใช้จัดการ infrastructure หลังจาก deploy สำเร็จ
+
+🔄 ขั้นตอนการทำงานของ Jenkins (CI/CD Flow)
+นักพัฒนา push โค้ดไปที่ GitHub ->
+
+GitHub ส่ง Webhook ไปที่ Jenkins ->
+
+Jenkins เริ่ม Job/Pipeline โดยอัตโนมัติ ->
+
+Pipeline ประกอบด้วยขั้นตอน เช่น:
+
+Clone repo
+
+Run tests
+
+Build artifact (เช่น .jar, Docker image)
+
+Deploy ไปยัง server หรือ cloud
+
+Jenkins อาจใช้ Docker หรือ VM agent เพื่อรัน jobs
+
+🧠 แนวคิดหลักของ Jenkins
+แนวคิดหลัก	ความหมาย
+Jobs	งานที่ Jenkins ทำ เช่น build/test/deploy
+Pipelines	กลุ่มของขั้นตอนที่ทำงานต่อเนื่อง (สามารถใช้ Jenkinsfile เขียนด้วย Groovy)
+Agents/Nodes	เครื่องที่ Jenkins ใช้รัน jobs (อาจเป็นเครื่อง local, VM, container)
+Master	ตัวควบคุมกลางของ Jenkins
+Plugins	เสริมความสามารถ เช่น Git, Docker, Slack, Email Notification
+
+🧱 ประเภทของ Jenkins Pipelines
+Declarative Pipeline – ใช้งานง่าย ใช้ syntax กำหนดขั้นตอนใน Jenkinsfile
+
+Scripted Pipeline – เขียนด้วย Groovy แบบโปรแกรมเต็มรูปแบบ มีความยืดหยุ่นสูง
+
+ตัวอย่าง Declarative Pipeline:
+
+groovy
+Copy
+Edit
 pipeline {
   agent any
   stages {
     stage('Build') {
-      steps { echo 'Building...' }
+      steps {
+        echo 'Building...'
+      }
     }
     stage('Test') {
-      steps { echo 'Testing...' }
+      steps {
+        echo 'Testing...'
+      }
     }
     stage('Deploy') {
-      steps { echo 'Deploying...' }
+      steps {
+        echo 'Deploying...'
+      }
     }
   }
 }
-\`\`\`
+⚙️ การติดตั้ง Jenkins
+สร้าง Dockerfile และ docker-compose.yml สำหรับ Jenkins
+
+เปิด Jenkins ผ่าน http://localhost:8080
+
+ใช้รหัสผ่านจาก container เพื่อ unlock Jenkins
+
+ติดตั้ง plugin ที่จำเป็น
+
+สร้าง user สำหรับ login
+
+ทดสอบ pipeline งานแรก
+
 
 ---
 
 ## 🌍 Terraform
+🧱 Terraform – Infrastructure as Code (IaC)
+🔎 Terraform คืออะไร?
+Terraform คือเครื่องมือจัดการโครงสร้างพื้นฐาน (Infrastructure) แบบ เขียนเป็นโค้ด (IaC) ซึ่งช่วยให้เราสามารถ:
 
-> **"Write infrastructure as code."**
+สร้าง/จัดการ/ลบทรัพยากรบน Cloud ด้วยโค้ดที่ version control ได้
 
-### 📌 Terraform คืออะไร?
+สร้างโครงสร้างพื้นฐานซ้ำได้ทุกครั้ง
 
-- IaC tool สำหรับจัดการ infrastructure ด้วยโค้ด
+ลดความผิดพลาดจาก manual setup
 
-### 💡 จุดเด่น
+💡 จุดเด่นของ Terraform
+Declarative Syntax: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
 
-- Declarative Syntax
-- Multi-cloud
-- ใช้ state file
+สนับสนุน Multi-cloud เช่น AWS, GCP, Azure, Docker
 
-### 🔁 Workflow
+ทำงานได้แบบ stateless โดยใช้ state file ในการเก็บสถานะล่าสุด
 
-| ขั้นตอน | คำอธิบาย |
-|--------|-----------|
-| Write | เขียนไฟล์ .tf |
-| Init | โหลด provider |
-| Plan | จำลองผล |
-| Apply | สร้าง resource |
-| Destroy | ลบ resource |
+ใช้งานร่วมกับระบบ CI/CD เช่น Jenkins ได้ดี
 
-### 🧪 ตัวอย่าง
+✅ ข้อดีของการใช้ Terraform
+บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
 
-\`\`\`hcl
+ง่ายต่อการ review / audit
+
+สนับสนุน โมดูล (module) ทำให้สามารถใช้โค้ดซ้ำในหลายโปรเจกต์
+
+กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
+
+🔁 Workflow ของ Terraform
+ขั้นตอน	คำอธิบาย
+Write	เขียนไฟล์ .tf เพื่อกำหนด resource ที่ต้องการ เช่น instance, network
+Init	โหลด plugin/provider เช่น AWS
+Plan	แสดงสิ่งที่จะเกิดขึ้นหาก apply
+Apply	สร้าง/อัปเดต resource บน cloud
+Destroy	ลบ resource ทั้งหมด
+
+📄 Syntax พื้นฐานของ Terraform (HCL)
+hcl
+Copy
+Edit
 provider "aws" {
   region = "us-west-2"
 }
@@ -277,39 +370,61 @@ resource "aws_instance" "web" {
   ami           = "ami-123456"
   instance_type = "t2.micro"
 }
-\`\`\`
+📦 โมดูล (Modules)
+Terraform สนับสนุนการแยกโค้ดออกเป็น module เพื่อ reuse ได้
 
-### 📦 Modules
+ตัวอย่าง module เช่น network, database, compute
 
-\`\`\`hcl
+hcl
+Copy
+Edit
 module "network" {
   source = "./modules/network"
   vpc_id = "vpc-123456"
 }
-\`\`\`
+🛠️ ตัวอย่างการใช้งาน
+ใช้ Terraform สร้าง container nginx ด้วย Docker
+🔗 terraform-docker-nginx
+
+
+## 🌟 Student Feedback: 
+
+B6508852 ชัญญาณัฏฐ์ สอดศรี
+### ✅ Positive Feedback
+
+> 💬 *"เนื้อหาของรายวิชาครอบคลุมดีมาก หลังจากเรียนจบแล้วสามารถมองเห็น **ภาพรวมของโครงสร้าง** ได้ชัดเจนขึ้น  
+จากที่ตอนแรกไม่เข้าใจอะไรเลย ก็เริ่มเข้าใจขึ้นมาก  
+อีกหนึ่งสิ่งที่ประทับใจคือ **อาจารย์ให้คำแนะนำอย่างละเอียด** หลาย ๆ ครั้งอาจารย์บอกแบบ step by step เลย"*
+
+
+### 🛠️ Suggestions for Improvement
+
+> 💭 *"ในตอนแรกที่เรียนห้องโต๊ะเลคเชอร์ รู้สึกว่าไม่ได้อะไรเลย  
+ด้วยเนื้อหาที่ถ้าไม่ได้ลองทำจะไม่สามารถเข้าใจได้เลย  
+พอเป็นโต๊ะแบบนั้นการเข้าถึงอาจารย์ลำบาก เดินยาก คนเต็มบ่อย  
+ทำให้ไม่ค่อยเข้าใจเนื้อหาส่วนพาร์ทกลางภาคเท่าไหร่  
+พึ่งมาเข้าใจตอนทำ assignment หลัง ๆ"*
 
 ---
 
-## 🌟 Student Feedback
+B6511005 เนตรนภา สารวัน
+### ✅ Positive Feedback
 
-### B6508852 ชัญญาณัฏฐ์ สอดศรี
+> 💬 *"รายวิชานี้ช่วยเปิดมุมมองใหม่เกี่ยวกับการพัฒนาและ deploy ระบบบน cloud โดยเฉพาะการใช้ Docker jenkins ฯ อาจารย์อธิบายได้เข้าใจง่าย และยกตัวอย่างที่ใกล้เคียงกับการใช้งานจริง ทำให้สามารถเชื่อมโยงกับงานในอนาคตได้"*
 
-✅ *"ภาพรวมโครงสร้างชัดเจนขึ้น ประทับใจคำแนะนำของอาจารย์ที่ละเอียด"*
 
-🛠 *"ช่วงต้นเรียนยาก เข้าใจจริงตอนทำ assignment หลัง ๆ"*
+### 🛠️ Suggestions for Improvement
 
----
-
-### B6511005 เนตรนภา สารวัน
-
-✅ *"ได้มุมมองใหม่เรื่อง cloud, อธิบายเข้าใจง่าย มีตัวอย่างจริง"*
-
-🛠 *"อยากให้มีคำอธิบายละเอียดขึ้นใน workshop"*
+> 💭 *"ในช่วงเริ่มต้นอาจยังไม่ค่อยเข้าใจเนื้อหาหรือมีพื้นฐานมากนัก จึงอยากขอให้ช่วยอธิบายรายละเอียดเพิ่มเติมเกี่ยวกับ workshop ที่ได้รับมอบหมาย เพื่อให้สามารถดำเนินงานได้อย่างถูกต้องเเละเข้าใจ"*
 
 ---
 
-### B6534554 ณิชา นันกระโทก
+B6534554 ณิชา นันกระโทก
+### ✅ Positive Feedback
 
-✅ *"ได้ลองทำจริง ประยุกต์ใช้กับ Git, Docker, Jenkins ได้จริง"*
+> 💬 *"ประทับใจในเนื้อหาการเรียน ได้ความรู้ที่สามารถใช้งานได้จริงด้าน DevOp มีการได้ลองทำตามเนื่อหาที่เรียนจริง ได้ประยุกต์เนื้อหาที่เรียนมาใช้ในการทำโปรเจค เช่น Git Docker Phometheus Jenkins สามารถนำสิ่งที่เรียนไปประยุกต์ใช้ได้จริง"*
 
-🛠 *"ปรับการสอนให้มีขั้นตอนและการวัดผลชัดเจนขึ้น"*
+
+### 🛠️ Suggestions for Improvement
+
+> 💭 *"อยากให้ปรับปรุงในการวิธีการสอน เนื้อหาที่เรียนเหมาะสมแล้ว แต่วิธีการสอนยังไม่ลงตัว หากแต่ละสัปดาห์มีการทำตามเนื้อหาที่เรียนในห้อง อยากให้โจทย์และวิธีการทำมีความละเอียดและวัดผลได้จริงมากกว่านี้ เช่น วิชา Network อาจะมีเนื้อหาขั้นตอนแลปให้นักศึกษาทำตามได้เลยค่ะ"*
