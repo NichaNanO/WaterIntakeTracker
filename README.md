@@ -4,8 +4,8 @@
 > รายวิชา: **ENG23 3074 - Serverless and Cloud Architectures**  
 > ผู้สอน: Dr. Nuntawut Kaoungku
 > สมาชิก
-1
-2 B6508852 ชัญญาณัฏฐ์ สอดศรี
+1 B6508852 ชัญญาณัฏฐ์ สอดศรี
+2 B6511005 เนตรนภา สารวัน
 3
 
 ---
@@ -173,13 +173,35 @@ Microservices คือการออกแบบระบบโดยแยก
 
 ## 📊 Monitoring (ติดตามและแสดงผล)
 
-> วางเนื้อหาเกี่ยวกับ Prometheus, Grafana, การทำ Visualization, Logging
+> Monitoring System: เกี่ยวข้องกับการติดตามและวิเคราะห์สถานะของระบบหรือ service ต่าง ๆ
+ - Prometheus Architecture: Prometheus คือระบบ monitoring ที่มีโครงสร้างหลักดังนี้
+	- Prometheus Server: ดึงข้อมูล metrics จาก target services
+	- Time Series Database: เก็บข้อมูลในรูปแบบ time-series
+	- Exporter: ตัวกลางที่แปลงข้อมูลจากระบบอื่นให้ Prometheus เข้าใจได้ (เช่น Node Exporter, RabbitMQ Exporter)
+	- Alertmanager: ส่งการแจ้งเตือนเมื่อมีสิ่งผิดปกติ
+	- PromQL: ภาษา query ของ Prometheus สำหรับดึงข้อมูลจากฐานข้อมูล
+
+ - Prometheus และ Grafana Monitoring
+	- Prometheus ใช้เก็บข้อมูล metrics
+	- Grafana ใช้แสดงผลเป็น dashboard ที่สวยงามและเข้าใจง่าย
+	- สามารถสร้าง alert และกราฟเพื่อวิเคราะห์แนวโน้มของระบบได้
 
 ---
 
 ## ⚓ Docker Swarm (จัดการคลัสเตอร์คอนเทนเนอร์)
 
-> วางเนื้อหาเกี่ยวกับการ deploy container แบบ cluster ด้วย Docker Swarm
+> - Zero Downtime Deployment: แนวทางในการอัปเดตหรือปรับปรุงระบบโดยไม่กระทบการให้บริการ ซึ่งจำเป็นมากสำหรับระบบที่ต้องออนไลน์ตลอดเวลา เพราะการหยุดทำงาน (downtime) อาจทำให้สูญเสียรายได้ ความน่าเชื่อถือของลูกค้า และอาจละเมิดข้อตกลง SLA
+
+ - Docker Swarm: เครื่องมือจัดการ container แบบคลัสเตอร์ของ Docker เอง ซึ่งสามารถรวมหลายเครื่องให้ทำงานร่วมกันเป็นระบบเดียว โดยรองรับการทำงานแบบ high availability และ scalable ใช้งานง่ายผ่าน Docker CLI และมีระบบ load balancing และ failover อัตโนมัติ
+
+ - องค์ประกอบสำคัญของ Swarm
+    - Node คือเครื่องที่อยู่ใน swarm แบ่งเป็น 2 แบบ:
+	  - Manager Node ทำหน้าที่ควบคุมระบบ
+	  - Worker Node ทำหน้าที่รัน container
+    - Service คือการกำหนดให้ container ทำงาน
+    - Task คือ container แต่ละตัวใน swarm
+
+ - ระบบเครือข่ายใน Swarm: ใช้ overlay network เพื่อเชื่อมต่อ container ข้าม node และมีระบบ load balancing อัตโนมัติผ่าน ingress routing พร้อมการเข้ารหัส TLS เพื่อความปลอดภัย
 
 ---
 
@@ -210,6 +232,18 @@ B6508852 ชัญญาณัฏฐ์ สอดศรี
 พอเป็นโต๊ะแบบนั้นการเข้าถึงอาจารย์ลำบาก เดินยาก คนเต็มบ่อย  
 ทำให้ไม่ค่อยเข้าใจเนื้อหาส่วนพาร์ทกลางภาคเท่าไหร่  
 พึ่งมาเข้าใจตอนทำ assignment หลัง ๆ"*
+
+
+B6511005 เนตรนภา สารวัน
+### ✅ Positive Feedback
+
+> 💬 *"รายวิชานี้ช่วยเปิดมุมมองใหม่เกี่ยวกับการพัฒนาและ deploy ระบบบน cloud โดยเฉพาะการใช้ Docker jenkins ฯ อาจารย์อธิบายได้เข้าใจง่าย และยกตัวอย่างที่ใกล้เคียงกับการใช้งานจริง ทำให้สามารถเชื่อมโยงกับงานในอนาคตได้"*
+
+---
+
+### 🛠️ Suggestions for Improvement
+
+> 💭 *"ในช่วงเริ่มต้นอาจยังไม่ค่อยเข้าใจเนื้อหาหรือมีพื้นฐานมากนัก จึงอยากขอให้ช่วยอธิบายรายละเอียดเพิ่มเติมเกี่ยวกับ workshop ที่ได้รับมอบหมาย เพื่อให้สามารถดำเนินงานได้อย่างถูกต้องเเละเข้าใจ"*
 
 
 B6534554 ณิชา นันกระโทก
