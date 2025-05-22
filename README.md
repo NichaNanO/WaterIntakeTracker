@@ -256,7 +256,7 @@ A[นักพัฒนา Push โค้ด] --> B[GitHub ส่ง Webhook ไ
 B --> C[Jenkins เริ่ม Pipeline อัตโนมัติ]
 C --> D[Clone Repo]
 D --> E[Run Tests]
-E --> F[Build Artifact (.jar & Docker image)]
+E --> F[Build Artifact - jar and Docker image]
 F --> G[Deploy ไปยัง Server หรือ Cloud]
 ```
 
