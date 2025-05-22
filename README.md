@@ -206,15 +206,185 @@ Microservices คือการออกแบบระบบโดยแยก
 ---
 
 ## 🔁 Jenkins
+Jenkins – เครื่องมือสำหรับ CI/CD
+🔎 Jenkins คืออะไร?
+Jenkins เป็น เครื่องมือสำหรับการทำ Automation แบบโอเพ่นซอร์ส ซึ่งนิยมใช้สำหรับ CI/CD (Continuous Integration / Continuous Delivery หรือ Deployment) โดยช่วยให้เราสามารถ:
 
-> วางเนื้อหาเกี่ยวกับ Jenkins pipeline, build automation, integration กับ Git
+-อัตโนมัติ การ build, test และ deploy ซอฟต์แวร์
+
+-ตรวจสอบคุณภาพของโค้ด ได้รวดเร็วและต่อเนื่อง
+
+-สนับสนุนการทำงานแบบ Agile และ DevOps
+
+🛠️ CI/CD คืออะไร?
+✅ Continuous Integration (CI)
+คือกระบวนการรวมโค้ดจากนักพัฒนาหลายคนเข้า repository หลักบ่อย ๆ
+
+Jenkins จะตรวจจับการเปลี่ยนแปลง (push) และทำการ build/test โดยอัตโนมัติ
+
+ตรวจจับ bug ได้ตั้งแต่ต้นทาง
+
+✅ Continuous Delivery / Deployment (CD)
+เป็นขั้นตอนต่อจาก CI ที่จะนำโค้ดที่ผ่านการทดสอบแล้ว deploy ไปยัง environment ต่าง ๆ เช่น Staging หรือ Production โดยอัตโนมัติ
+
+ข้อดีของ CI/CD:
+
+-ลดเวลาในการส่งมอบระบบ
+
+-ลดความเสี่ยงจาก human error
+
+-มีคุณภาพงานที่สม่ำเสมอและตรวจสอบได้
+
+-สนับสนุน DevOps Culture และ Agile Methodology
+
+🔧 เครื่องมือที่ใช้ร่วมกับ Jenkins
+Jenkins: ทำหน้าที่ orchestrate pipeline
+
+GitHub/GitLab/Bitbucket: ใช้จัดเก็บซอร์สโค้ด และ webhook สำหรับแจ้ง Jenkins
+
+Docker: สร้างสภาพแวดล้อมแบบ isolated สำหรับ build/test
+
+Ngrok / DevTunnel: ใช้เปิด Jenkins จากเครื่อง local ให้สามารถเชื่อมต่อได้จากภายนอก
+
+Terraform, Ansible: ใช้จัดการ infrastructure หลังจาก deploy สำเร็จ
+
+🔄 ขั้นตอนการทำงานของ Jenkins (CI/CD Flow)
+นักพัฒนา push โค้ดไปที่ GitHub ->
+
+GitHub ส่ง Webhook ไปที่ Jenkins ->
+
+Jenkins เริ่ม Job/Pipeline โดยอัตโนมัติ ->
+
+Pipeline ประกอบด้วยขั้นตอน เช่น:
+
+Clone repo
+
+Run tests
+
+Build artifact (เช่น .jar, Docker image)
+
+Deploy ไปยัง server หรือ cloud
+
+Jenkins อาจใช้ Docker หรือ VM agent เพื่อรัน jobs
+
+🧠 แนวคิดหลักของ Jenkins
+แนวคิดหลัก	ความหมาย
+Jobs	งานที่ Jenkins ทำ เช่น build/test/deploy
+Pipelines	กลุ่มของขั้นตอนที่ทำงานต่อเนื่อง (สามารถใช้ Jenkinsfile เขียนด้วย Groovy)
+Agents/Nodes	เครื่องที่ Jenkins ใช้รัน jobs (อาจเป็นเครื่อง local, VM, container)
+Master	ตัวควบคุมกลางของ Jenkins
+Plugins	เสริมความสามารถ เช่น Git, Docker, Slack, Email Notification
+
+🧱 ประเภทของ Jenkins Pipelines
+Declarative Pipeline – ใช้งานง่าย ใช้ syntax กำหนดขั้นตอนใน Jenkinsfile
+
+Scripted Pipeline – เขียนด้วย Groovy แบบโปรแกรมเต็มรูปแบบ มีความยืดหยุ่นสูง
+
+ตัวอย่าง Declarative Pipeline:
+
+groovy
+Copy
+Edit
+pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      steps {
+        echo 'Building...'
+      }
+    }
+    stage('Test') {
+      steps {
+        echo 'Testing...'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        echo 'Deploying...'
+      }
+    }
+  }
+}
+⚙️ การติดตั้ง Jenkins
+สร้าง Dockerfile และ docker-compose.yml สำหรับ Jenkins
+
+เปิด Jenkins ผ่าน http://localhost:8080
+
+ใช้รหัสผ่านจาก container เพื่อ unlock Jenkins
+
+ติดตั้ง plugin ที่จำเป็น
+
+สร้าง user สำหรับ login
+
+ทดสอบ pipeline งานแรก
+
 
 ---
 
 ## 🌍 Terraform
+🧱 Terraform – Infrastructure as Code (IaC)
+🔎 Terraform คืออะไร?
+Terraform คือเครื่องมือจัดการโครงสร้างพื้นฐาน (Infrastructure) แบบ เขียนเป็นโค้ด (IaC) ซึ่งช่วยให้เราสามารถ:
 
+สร้าง/จัดการ/ลบทรัพยากรบน Cloud ด้วยโค้ดที่ version control ได้
 
+สร้างโครงสร้างพื้นฐานซ้ำได้ทุกครั้ง
 
+ลดความผิดพลาดจาก manual setup
+
+💡 จุดเด่นของ Terraform
+Declarative Syntax: กำหนด "สิ่งที่ต้องการ" ไม่ใช่ "วิธีทำ"
+
+สนับสนุน Multi-cloud เช่น AWS, GCP, Azure, Docker
+
+ทำงานได้แบบ stateless โดยใช้ state file ในการเก็บสถานะล่าสุด
+
+ใช้งานร่วมกับระบบ CI/CD เช่น Jenkins ได้ดี
+
+✅ ข้อดีของการใช้ Terraform
+บริหารจัดการ Infrastructure ได้แบบ version-controlled (ผ่าน Git)
+
+ง่ายต่อการ review / audit
+
+สนับสนุน โมดูล (module) ทำให้สามารถใช้โค้ดซ้ำในหลายโปรเจกต์
+
+กำหนด Environment ได้แบบแยกชัดเจน (dev, staging, prod)
+
+🔁 Workflow ของ Terraform
+ขั้นตอน	คำอธิบาย
+Write	เขียนไฟล์ .tf เพื่อกำหนด resource ที่ต้องการ เช่น instance, network
+Init	โหลด plugin/provider เช่น AWS
+Plan	แสดงสิ่งที่จะเกิดขึ้นหาก apply
+Apply	สร้าง/อัปเดต resource บน cloud
+Destroy	ลบ resource ทั้งหมด
+
+📄 Syntax พื้นฐานของ Terraform (HCL)
+hcl
+Copy
+Edit
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-123456"
+  instance_type = "t2.micro"
+}
+📦 โมดูล (Modules)
+Terraform สนับสนุนการแยกโค้ดออกเป็น module เพื่อ reuse ได้
+
+ตัวอย่าง module เช่น network, database, compute
+
+hcl
+Copy
+Edit
+module "network" {
+  source = "./modules/network"
+  vpc_id = "vpc-123456"
+}
+🛠️ ตัวอย่างการใช้งาน
+ใช้ Terraform สร้าง container nginx ด้วย Docker
+🔗 terraform-docker-nginx
 
 
 ## 🌟 Student Feedback: 
