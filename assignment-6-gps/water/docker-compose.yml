@@ -1,0 +1,146 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    networks:
+      - appnet
+    depends_on:
+      - backend
+      - goal
+      - recommend
+
+  backend:
+    build: ./backend
+    container_name: backend
+    expose:
+      - "5000"
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - appnet
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  goal:
+    build: ./goal
+    container_name: goal
+    expose:
+      - "5001"
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - appnet
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:13
+    container_name: db 
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=hydration_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  recommend:                
+    build: ./recommend
+    container_name: recommend
+    expose:
+      - "5002"
+    environment:
+      - FLASK_ENV=production
+    networks:
+      - appnet
+
+  nginx:
+    image: nginx:alpine
+    container_name: nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./frontend/dist:/usr/share/nginx/html
+    depends_on:
+      - frontend
+      - backend
+      - goal
+      - recommend
+    networks:
+      - appnet
+
+
+  jenkins:
+    build:
+      context: ./jenkins
+    container_name: jenkins
+    user: root
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - ./jenkins/jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.11-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"       # AMQP
+      - "15672:15672"     # Management UI
+      - "15692:15692"     # Prometheus metrics
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    command: >
+      bash -c "rabbitmq-plugins enable --offline rabbitmq_prometheus &&
+               rabbitmq-server"
+    networks:
+      - appnet
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - appnet
+    depends_on:
+      - backend
+      - goal
+      - rabbitmq
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana:/var/lib/grafana
+    networks:
+      - appnet
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+networks:
+  appnet:
+
+volumes:
+  pgdata:

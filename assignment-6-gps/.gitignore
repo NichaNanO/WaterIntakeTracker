@@ -1,0 +1,29 @@
+# Node modules (frontend React)
+**/node_modules/
+
+# Python bytecode
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# VSCode settings
+.vscode/
+
+# Docker logs & system
+*.log
+*.pid
+
+# Python virtualenvs
+venv/
+.env/
+.env.*
+
+# Jenkins runtime data
+water/jenkins/jenkins_home/
+
+
+# Grafana local DB
+water/monitoring/grafana/
+
+# Mac system files
+.DS_Store

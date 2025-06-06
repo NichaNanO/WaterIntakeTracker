@@ -1,0 +1,33 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Checkout') {
+      steps {
+        git branch: 'giftfinal', url: 'https://github.com/cpe-nuntawut/assignment-6-gps.git'
+      }
+    }
+
+    stage('Build Containers') {
+      steps {
+        dir('water') {
+          sh 'docker-compose build'
+        }
+      }
+    }
+
+    stage('Restart Updated Containers') {
+      steps {
+        dir('water') {
+          sh 'docker-compose up -d --build'
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      echo '✅ Done updating containers!!!'
+    }
+  }
+}

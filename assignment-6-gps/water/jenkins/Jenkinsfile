@@ -1,0 +1,103 @@
+pipeline {
+  agent any
+
+  parameters {
+    choice(
+      name: 'BUILD_TARGET',
+      choices: ['ALL', 'FRONTEND', 'SERVICE'],
+      description: 'เลือกว่าจะ build อะไร'
+    )
+  }
+
+  options {
+    timeout(time: 10, unit: 'MINUTES')
+  }
+
+  stages {
+
+    // ---------- FRONTEND ----------
+    stage('Build Frontend') {
+      when {
+        anyOf {
+          expression { params.BUILD_TARGET == 'FRONTEND' }
+          expression { params.BUILD_TARGET == 'ALL' }
+        }
+      }
+      steps {
+        dir('water') {
+          echo '🔧 Building frontend...'
+          sh 'docker-compose build frontend'
+        }
+      }
+    }
+
+    stage('Restart Frontend') {
+      when {
+        anyOf {
+          expression { params.BUILD_TARGET == 'FRONTEND' }
+          expression { params.BUILD_TARGET == 'ALL' }
+        }
+      }
+      steps {
+        dir('water') {
+          echo '🔁 Restarting frontend...'
+          sh '''
+            docker container stop frontend || true
+            docker-compose rm -f frontend || true
+            docker-compose up -d --no-deps frontend
+
+          '''
+        }
+      }
+    }
+
+    // ---------- BACKEND + GOAL ----------
+    stage('Build Backend & Goal') {
+      when {
+        anyOf {
+          expression { params.BUILD_TARGET == 'SERVICE' }
+          expression { params.BUILD_TARGET == 'ALL' }
+        }
+      }
+      steps {
+        dir('water') {
+          echo '🔧 Building backend and goal...'
+          sh 'docker-compose build backend goal'
+        }
+      }
+    }
+
+    stage('Restart Backend & Goal') {
+      when {
+        anyOf {
+          expression { params.BUILD_TARGET == 'SERVICE' }
+          expression { params.BUILD_TARGET == 'ALL' }
+        }
+      }
+      steps {
+        dir('water') {
+          echo '🔁 Restarting backend and goal...'
+          sh '''
+            docker rm -f backend goal || true
+            docker-compose build backend goal
+            docker-compose up -d --no-deps backend goal
+
+          '''
+        }
+      }
+    }
+
+  }
+
+  post {
+    success {
+      echo '✅ Deployment succeeded!'
+    }
+    failure {
+      echo '❌ Deployment failed!'
+    }
+    always {
+      echo '📦 Done updating containers.'
+    }
+  }
+}
