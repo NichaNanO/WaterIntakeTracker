@@ -24,9 +24,9 @@ A Simple WebApplication to Monitor Daily Hydration Goals and Promote Healthy Dri
 
 ## 🧑‍💻 Authors
 
-- **Chanyanat Sodsri** - B6508852 - [PLXXM29](https://github.com/PLXXM29)  
-- **Netnapa Sarawan** - B6511005 - [Netnapa28](https://github.com/Netnapa28)  
-- **Nicha Nankathok** - B6534554 - [NichaNanO](https://github.com/NichaNanO)
+- **Chanyanat Sodsri** 
+- **Netnapa Sarawan** 
+- **Nicha Nankathok** 
 
 > Course: ENG23 3074	SERVERLESS AND CLOUD ARCHITECTURES  
 > Instructor: Nuntawut Kaoungku  
